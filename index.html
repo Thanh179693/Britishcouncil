@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>British Council | IELTS Candidate Results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #f0f4f8;
+            color: #1e2a3a;
+            line-height: 1.5;
+        }
+
+        /* Header & Navigation */
+        .top-bar {
+            background: #0a2540;
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 24px;
+            transition: color 0.2s;
+        }
+
+        .top-links a:hover {
+            color: white;
+        }
+
+        .main-header {
+            background: white;
+            padding: 16px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0a2540;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #e85d04;
+            font-weight: 800;
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: #5a6874;
+            letter-spacing: 0.5px;
+        }
+
+        .help-link {
+            background: #f8fafc;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: #0a2540;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* Main Card Layout */
+        .results-container {
+            padding: 40px 0 60px;
+        }
+
+        .results-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .card-header {
+            background: #f9fafb;
+            padding: 20px 28px;
+            border-bottom: 1px solid #eef2f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .test-info h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f3b5c;
+        }
+
+        .test-info p {
+            color: #4b6b84;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        .badge {
+            background: #eef2ff;
+            color: #1e40af;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Score Summary (Overall) */
+        .overall-section {
+            background: linear-gradient(135deg, #0a2540 0%, #1e4a76 100%);
+            color: white;
+            padding: 32px 28px;
+            text-align: center;
+        }
+
+        .overall-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            opacity: 0.85;
+        }
+
+        .overall-score {
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin: 12px 0 8px;
+            letter-spacing: -2px;
+        }
+
+        .cefr-level {
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+
+        /* Individual Scores Grid */
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .score-item {
+            background: white;
+            padding: 28px 16px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .score-skill {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e4e;
+            margin-bottom: 12px;
+        }
+
+        .score-value {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0a2540;
+        }
+
+        .score-band {
+            font-size: 0.8rem;
+            color: #5a6874;
+            margin-top: 6px;
+        }
+
+        /* Additional details */
+        .details-section {
+            padding: 28px;
+            background: white;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #edf2f7;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: #4a627a;
+        }
+
+        .detail-value {
+            font-weight: 500;
+            color: #1e2a3a;
+        }
+
+        /* Information Box */
+        .info-box {
+            background: #fef9e6;
+            border-left: 4px solid #e85d04;
+            padding: 20px 24px;
+            border-radius: 14px;
+            margin-top: 24px;
+        }
+
+        .info-box p {
+            color: #7c5e2a;
+            font-size: 0.9rem;
+        }
+
+        .btn-download {
+            background: #0a2540;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-download:hover {
+            background: #e85d04;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a2540;
+            color: #cbd5e1;
+            padding: 40px 0 24px;
+            margin-top: 20px;
+        }
+
+        .footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+            .scores-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .overall-score {
+                font-size: 3.5rem;
+            }
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .main-header .container {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div>British Council | IELTS Official Test Partner</div>
+        <div class="top-links">
+            <a href="#">My Account</a>
+            <a href="#">Help</a>
+            <a href="#">Register for IELTS</a>
+        </div>
+    </div>
+</div>
+
+<div class="main-header">
+    <div class="container">
+        <div class="logo">
+            <h1>BRITISH <span>COUNCIL</span></h1>
+            <p>IELTS Candidate Portal</p>
+        </div>
+        <a href="#" class="help-link">📞 Candidate Support</a>
+    </div>
+</div>
+
+<div class="results-container">
+    <div class="container">
+        <!-- Candidate details and results card -->
+        <div class="results-card">
+            <div class="card-header">
+                <div class="test-info">
+                    <h2>IELTS Academic Test Results</h2>
+                    <p>Test date: 22 March 2026 | Candidate ID: BC-IND-981237 | TRF: 25IN0189237</p>
+                </div>
+                <div class="badge">✅ Results released: 04 April 2026</div>
+            </div>
+
+            <!-- Overall Band Section -->
+            <div class="overall-section">
+                <div class="overall-label">Overall Band Score</div>
+                <div class="overall-score">5.5</div>
+                <div class="cefr-level">CEFR Level B1 (Intermediate)</div>
+            </div>
+
+            <!-- Individual skills grid with requested scores -->
+            <div class="scores-grid">
+                <div class="score-item">
+                    <div class="score-skill">Listening</div>
+                    <div class="score-value">6.0</div>
+                    <div class="score-band">Competent user</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-skill">Reading</div>
+                    <div class="score-value">5.5</div>
+                    <div class="score-band">Modest user</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-skill">Writing</div>
+                    <div class="score-value">5.5</div>
+                    <div class="score-band">Modest user</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-skill">Speaking</div>
+                    <div class="score-value">5.0</div>
+                    <div class="score-band">Modest user</div>
+                </div>
+            </div>
+
+            <!-- Additional test details -->
+            <div class="details-section">
+                <div class="detail-row">
+                    <span class="detail-label">Test Module</span>
+                    <span class="detail-value">IELTS Academic (UKVI)</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Centre Number</span>
+                    <span class="detail-value">IN089 - British Council New Delhi</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Previous scores</span>
+                    <span class="detail-value">First attempt</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Validity</span>
+                    <span class="detail-value">Valid until 04 April 2028</span>
+                </div>
+            </div>
+
+            <!-- Information / advice box -->
+            <div class="details-section">
+                <div class="info-box">
+                    <p><strong>📘 Understanding your scores:</strong> Your overall band score of 5.5 indicates you are a 'modest user' – you have a partial command of the language and can handle basic communication. For university foundation courses or immigration (some visa categories), this score may be accepted. Speaking 5.0 suggests you need more practice in fluency and coherence.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 16px;">
+            <button class="btn-download" id="downloadReportBtn">📄 Download Test Report Form (PDF)</button>
+            <a href="#" style="color: #e85d04; text-decoration: none; font-weight: 500;">→ Send scores to institution</a>
+        </div>
+
+        <p style="margin-top: 32px; font-size: 0.8rem; color: #5a6874; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 24px;">
+            This is an official electronic results notification. Only the Test Report Form (TRF) issued by British Council is valid for verification.
+        </p>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px;">
+            <div>
+                <h3 style="color: white; margin-bottom: 12px;">British Council</h3>
+                <p style="font-size: 0.85rem;">The UK’s international organisation for cultural relations and educational opportunities.</p>
+            </div>
+            <div>
+                <p>© 2026 British Council<br> <a href="#">Privacy</a> | <a href="#">Terms of use</a> | <a href="#">Cookie policy</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simple download simulation (for demonstration)
+    document.getElementById('downloadReportBtn').addEventListener('click', function() {
+        alert('In a real system, this would generate a PDF with your IELTS results: Overall 5.5 | L:6.0, R:5.5, W:5.5, S:5.0');
+        // You could implement jsPDF if needed, but for mock-up we show alert.
+    });
+</script>
+
+</body>
+</html>
